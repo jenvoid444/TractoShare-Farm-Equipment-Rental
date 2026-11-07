@@ -25,6 +25,11 @@ To develop a booking system that prevents schedule conflicts and records rental 
 **Main CRUD resources (minimum):** Equipment, Bookings, Payments  
 **Key feature beyond CRUD:** Bookings are refused when the dates overlap an approved booking; unpaid rentals are listed
 
+## Who can do what
+
+Cooperative members book equipment and see only their own bookings and payments. Only the cooperative manager manages
+equipment, approves bookings and records payments. A booking is refused when its dates overlap an approved booking.
+
 ---
 
 ## Requirements for every IT304 system
