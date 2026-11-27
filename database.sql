@@ -5,8 +5,7 @@
 -- Developer: Jenny Mabao (BSIT-3D)
 -- ==========================================
 
-CREATE DATABASE IF NOT EXISTS tractoshare_db;
-USE tractoshare_db;
+USE it304_local;
 
 -- ==========================================
 -- DROP EXISTING TABLES
