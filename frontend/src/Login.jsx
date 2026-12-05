@@ -77,7 +77,11 @@ export default function Login({ onBack, onLogin }) {
       </div>
 
       <div className="login-form-side">
-        <button className="back-btn" onClick={onBack} type="button">
+        <button
+          className="back-btn"
+          onClick={onBack}
+          type="button"
+        >
           ← Back to Home
         </button>
 
@@ -88,7 +92,9 @@ export default function Login({ onBack, onLogin }) {
             WELCOME TO TRACTOSHARE
           </span>
 
-          <h2>{isSignup ? 'Create an Account' : 'Welcome Back!'}</h2>
+          <h2>
+            {isSignup ? 'Create an Account' : 'Welcome Back!'}
+          </h2>
 
           <p className="login-description">
             {isSignup
@@ -124,7 +130,11 @@ export default function Login({ onBack, onLogin }) {
             <label>Password</label>
             <input
               type="password"
-              placeholder={isSignup ? 'Create a password (at least 8 characters)' : 'Enter your password'}
+              placeholder={
+                isSignup
+                  ? 'Create a password (at least 8 characters)'
+                  : 'Enter your password'
+              }
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               minLength={isSignup ? 8 : undefined}
@@ -161,6 +171,24 @@ export default function Login({ onBack, onLogin }) {
                 : (isSignup ? 'Create Account →' : 'Login to Account →')}
             </button>
           </form>
+
+          {!isSignup && (
+            <div className="demo-accounts">
+              <h4>Demo Accounts</h4>
+
+              <div className="demo-account-item">
+                <p><strong>Manager Account</strong></p>
+                <p>Email: manager@tractoshare.com</p>
+                <p>Password: manager123</p>
+              </div>
+
+              <div className="demo-account-item">
+                <p><strong>Member Account</strong></p>
+                <p>Email: member@tractoshare.com</p>
+                <p>Password: member123</p>
+              </div>
+            </div>
+          )}
 
           <div className="login-switch">
             <span>
