@@ -369,3 +369,99 @@
         padding: 12px;
     }
 }
+
+
+/* =================================
+   BOOKINGS PAGE ANIMATIONS
+================================= */
+
+@keyframes bookingFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes bookingSlideIn {
+    from {
+        opacity: 0;
+        transform: translateX(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.bookings-page {
+    animation: bookingFadeIn 0.6s ease both;
+}
+
+.bookings-heading {
+    animation: bookingSlideIn 0.6s ease both;
+}
+
+.booking-form-card {
+    animation: bookingFadeIn 0.7s ease both;
+    animation-delay: 0.1s;
+}
+
+.booking-list-card {
+    animation: bookingFadeIn 0.7s ease both;
+    animation-delay: 0.2s;
+}
+
+.equipment-record-form {
+    animation: bookingFadeIn 0.5s ease both;
+}
+
+.booking-message {
+    animation: bookingFadeIn 0.4s ease both;
+}
+
+/* Table row entrance */
+.booking-table tbody tr {
+    animation: bookingFadeIn 0.5s ease both;
+}
+
+.booking-table tbody tr:nth-child(2) {
+    animation-delay: 0.05s;
+}
+
+.booking-table tbody tr:nth-child(3) {
+    animation-delay: 0.1s;
+}
+
+.booking-table tbody tr:nth-child(4) {
+    animation-delay: 0.15s;
+}
+
+.booking-table tbody tr:nth-child(5) {
+    animation-delay: 0.2s;
+}
+
+/* Button movement */
+.bookings-page button {
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.bookings-page button:hover:not(:disabled) {
+    transform: translateY(-3px);
+}
+
+.bookings-page button:active:not(:disabled) {
+    transform: scale(0.97);
+}
+
+/* Respect reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+    .bookings-page,
+    .bookings-page * {
+        animation: none !important;
+        transition: none !important;
+    }
+}

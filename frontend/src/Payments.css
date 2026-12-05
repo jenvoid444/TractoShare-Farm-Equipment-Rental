@@ -184,3 +184,113 @@
         padding: 15px;
     }
 }
+
+
+/* =================================
+   PAYMENTS PAGE ANIMATIONS
+================================= */
+
+@keyframes paymentFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes paymentSlideIn {
+    from {
+        opacity: 0;
+        transform: translateX(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.payments-page {
+    animation: paymentFadeIn 0.6s ease both;
+}
+
+.payments-header {
+    animation: paymentSlideIn 0.6s ease both;
+}
+
+.payment-summary {
+    animation: paymentFadeIn 0.7s ease both;
+    animation-delay: 0.1s;
+}
+
+.payment-summary-card {
+    animation: paymentFadeIn 0.6s ease both;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.payment-summary-card:nth-child(2) {
+    animation-delay: 0.1s;
+}
+
+.payment-summary-card:nth-child(3) {
+    animation-delay: 0.2s;
+}
+
+.payment-summary-card:hover {
+    transform: translateY(-5px);
+}
+
+.payments-table-container {
+    animation: paymentFadeIn 0.7s ease both;
+    animation-delay: 0.2s;
+}
+
+.payments-table tbody tr {
+    animation: paymentFadeIn 0.5s ease both;
+}
+
+.payments-table tbody tr:nth-child(2) {
+    animation-delay: 0.05s;
+}
+
+.payments-table tbody tr:nth-child(3) {
+    animation-delay: 0.1s;
+}
+
+.payments-table tbody tr:nth-child(4) {
+    animation-delay: 0.15s;
+}
+
+.payments-table tbody tr:nth-child(5) {
+    animation-delay: 0.2s;
+}
+
+.payments-error,
+.payments-empty,
+.payments-message {
+    animation: paymentFadeIn 0.4s ease both;
+}
+
+/* Button movement */
+.payments-page button {
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.payments-page button:hover:not(:disabled) {
+    transform: translateY(-3px);
+}
+
+.payments-page button:active:not(:disabled) {
+    transform: scale(0.97);
+}
+
+/* Respect reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+    .payments-page,
+    .payments-page * {
+        animation: none !important;
+        transition: none !important;
+    }
+}
