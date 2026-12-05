@@ -8,18 +8,43 @@ $method = $_SERVER['REQUEST_METHOD'];
 
 switch ($method) {
 
-    // VIEW BOOKINGS
+    // ==========================================
+    // GET - VIEW BOOKINGS
+    // ==========================================
+
     case 'GET':
 
         $user = require_login();
 
         if ($user['role'] === 'manager') {
+
+            // Manager can view all bookings
             $stmt = db()->query(
-                "SELECT * FROM bookings ORDER BY id DESC"
+                "SELECT
+                    bookings.*,
+                    users.full_name AS member_name,
+                    equipment.equipment_name,
+                    equipment.rental_rate
+                 FROM bookings
+                 JOIN users ON bookings.member_id = users.id
+                 JOIN equipment ON bookings.equipment_id = equipment.id
+                 ORDER BY bookings.id DESC"
             );
+
         } else {
+
+            // Member can only view their own bookings
             $stmt = db()->prepare(
-                "SELECT * FROM bookings WHERE member_id = ? ORDER BY id DESC"
+                "SELECT
+                    bookings.*,
+                    users.full_name AS member_name,
+                    equipment.equipment_name,
+                    equipment.rental_rate
+                 FROM bookings
+                 JOIN users ON bookings.member_id = users.id
+                 JOIN equipment ON bookings.equipment_id = equipment.id
+                 WHERE bookings.member_id = ?
+                 ORDER BY bookings.id DESC"
             );
 
             $stmt->execute([$user['id']]);
@@ -32,16 +57,21 @@ switch ($method) {
         break;
 
 
-    // REQUEST A BOOKING
+    // ==========================================
+    // POST - MEMBER REQUESTS A BOOKING
+    // ==========================================
+
     case 'POST':
 
         $user = require_role('member');
+
         $data = json_in();
 
         $equipment_id = intval($data['equipment_id'] ?? 0);
         $start_date = $data['start_date'] ?? '';
         $end_date = $data['end_date'] ?? '';
 
+        // Check required fields
         if (
             $equipment_id <= 0 ||
             $start_date === '' ||
@@ -57,8 +87,10 @@ switch ($method) {
         $end = DateTime::createFromFormat('!Y-m-d', $end_date);
 
         if (
-            !$start || $start->format('Y-m-d') !== $start_date ||
-            !$end || $end->format('Y-m-d') !== $end_date ||
+            !$start ||
+            $start->format('Y-m-d') !== $start_date ||
+            !$end ||
+            $end->format('Y-m-d') !== $end_date ||
             !valid_booking_dates($start_date, $end_date)
         ) {
             json_out([
@@ -66,12 +98,15 @@ switch ($method) {
             ], 400);
         }
 
-        // Check if equipment exists and is available
+        // Check if equipment exists
         $stmt = db()->prepare(
-            "SELECT id, availability FROM equipment WHERE id = ?"
+            "SELECT id, availability
+             FROM equipment
+             WHERE id = ?"
         );
 
         $stmt->execute([$equipment_id]);
+
         $equipment = $stmt->fetch();
 
         if (!$equipment) {
@@ -80,6 +115,7 @@ switch ($method) {
             ], 404);
         }
 
+        // Check equipment availability
         if ($equipment['availability'] !== 'available') {
             json_out([
                 'error' => 'Equipment is not available'
@@ -87,7 +123,13 @@ switch ($method) {
         }
 
         // Check for overlapping approved bookings
-        if (has_booking_conflict($equipment_id, $start_date, $end_date)) {
+        if (
+            has_booking_conflict(
+                $equipment_id,
+                $start_date,
+                $end_date
+            )
+        ) {
             json_out([
                 'error' => 'Equipment is already booked for these dates'
             ], 409);
@@ -109,13 +151,17 @@ switch ($method) {
 
         json_out([
             'message' => 'Booking request submitted successfully',
-            'booking_id' => db()->lastInsertId()
+            'booking_id' => db()->lastInsertId(),
+            'status' => 'pending'
         ], 201);
 
         break;
 
 
-    // APPROVE, REJECT, OR RECORD RELEASE/RETURN
+    // ==========================================
+    // PUT - APPROVE, REJECT, RELEASE, OR RETURN
+    // ==========================================
+
     case 'PUT':
 
         require_role('manager');
@@ -132,10 +178,13 @@ switch ($method) {
 
         // Find the booking
         $stmt = db()->prepare(
-            "SELECT * FROM bookings WHERE id = ?"
+            "SELECT *
+             FROM bookings
+             WHERE id = ?"
         );
 
         $stmt->execute([$id]);
+
         $booking = $stmt->fetch();
 
         if (!$booking) {
@@ -144,6 +193,7 @@ switch ($method) {
             ], 404);
         }
 
+        // Get the new status
         $status = $data['status'] ?? $booking['status'];
 
         $allowed_statuses = [
@@ -160,11 +210,38 @@ switch ($method) {
             ], 400);
         }
 
-        // Check conflicts before approving
+        // ==========================================
+        // CHECK BEFORE APPROVING
+        // ==========================================
+
         if ($status === 'approved') {
 
+            // Check equipment availability
             $stmt = db()->prepare(
-                "SELECT id FROM bookings
+                "SELECT availability
+                 FROM equipment
+                 WHERE id = ?"
+            );
+
+            $stmt->execute([
+                $booking['equipment_id']
+            ]);
+
+            $equipment = $stmt->fetch();
+
+            if (
+                !$equipment ||
+                $equipment['availability'] !== 'available'
+            ) {
+                json_out([
+                    'error' => 'Cannot approve. Equipment is currently unavailable'
+                ], 409);
+            }
+
+            // Check for overlapping approved bookings
+            $stmt = db()->prepare(
+                "SELECT id
+                 FROM bookings
                  WHERE equipment_id = ?
                  AND status = 'approved'
                  AND start_date <= ?
@@ -187,11 +264,23 @@ switch ($method) {
             }
         }
 
-        $release_date = $data['release_date'] ?? $booking['release_date'];
-        $return_date = $data['return_date'] ?? $booking['return_date'];
-        $fuel_notes = $data['fuel_notes'] ?? $booking['fuel_notes'];
-        $condition_notes = $data['condition_notes'] ?? $booking['condition_notes'];
+        // ==========================================
+        // RELEASE AND RETURN DETAILS
+        // ==========================================
 
+        $release_date = $data['release_date']
+            ?? $booking['release_date'];
+
+        $return_date = $data['return_date']
+            ?? $booking['return_date'];
+
+        $fuel_notes = $data['fuel_notes']
+            ?? $booking['fuel_notes'];
+
+        $condition_notes = $data['condition_notes']
+            ?? $booking['condition_notes'];
+
+        // Update booking
         $stmt = db()->prepare(
             "UPDATE bookings
              SET status = ?,
@@ -212,15 +301,23 @@ switch ($method) {
         ]);
 
         json_out([
-            'message' => 'Booking updated successfully'
+            'message' => 'Booking updated successfully',
+            'booking_id' => $id,
+            'status' => $status
         ]);
 
         break;
 
+
+    // ==========================================
+    // UNSUPPORTED METHOD
+    // ==========================================
 
     default:
 
         json_out([
             'error' => 'Method not allowed'
         ], 405);
+
+        break;
 }

@@ -15,3 +15,11 @@ Thumbs.db
 
 # IMPORTANT: frontend/dist is NOT ignored on purpose.
 # The server publishes your BUILT app, so run "npm run build" and commit frontend/dist.
+
+# Private database configuration
+config.php
+api/config.local.php
+
+# Dependencies
+node_modules/
+frontend/node_modules/

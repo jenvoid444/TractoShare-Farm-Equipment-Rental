@@ -10,8 +10,6 @@ switch ($method) {
     // VIEW ALL EQUIPMENT
     case 'GET':
 
-        require_login();
-
         $sql = "SELECT * FROM equipment ORDER BY id ASC";
         $stmt = db()->query($sql);
 

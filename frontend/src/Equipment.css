@@ -1,0 +1,104 @@
+
+.equipment-management {
+  width: 100%;
+}
+
+.equipment-form-panel {
+  background: #fff;
+  padding: 24px;
+  border-radius: 14px;
+  margin-bottom: 25px;
+  border: 1px solid #e5e7eb;
+}
+
+.equipment-form-panel h3 {
+  margin: 0 0 20px;
+  color: #263b2c;
+}
+
+.equipment-form-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.equipment-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.equipment-field label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #374151;
+}
+
+.equipment-field input,
+.equipment-field select {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  font: inherit;
+  background: #fff;
+  box-sizing: border-box;
+}
+
+.equipment-form-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.equipment-form-actions button,
+.equipment-actions button {
+  border: none;
+  border-radius: 8px;
+  padding: 10px 16px;
+  background: #28643c;
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.equipment-form-actions button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.equipment-form-actions .equipment-cancel-btn {
+  background: #6b7280;
+}
+
+.equipment-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.equipment-actions .equipment-delete-btn {
+  background: #b83232;
+}
+
+.equipment-success {
+  color: #176b35;
+  background: #e9f7ed;
+  padding: 12px;
+  border-radius: 8px;
+  margin-bottom: 16px;
+}
+
+.equipment-error {
+  color: #b42318;
+  background: #fff0ee;
+  padding: 12px;
+  border-radius: 8px;
+  margin-bottom: 16px;
+}
+
+@media (max-width: 800px) {
+  .equipment-form-grid {
+    grid-template-columns: 1fr;
+  }
+}
