@@ -1506,3 +1506,588 @@ textarea {
 .demo-account-item p {
   margin: 5px 0;
 }
+
+
+
+.password-input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+.password-input-wrapper input {
+  width: 100%;
+  box-sizing: border-box;
+  padding-right: 70px;
+  margin: 0;
+}
+
+.password-input-wrapper .show-password-btn {
+  position: absolute;
+  top: 50%;
+  right: 12px;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  color: #6c3ec1;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1;
+  padding: 5px;
+  margin: 0;
+  cursor: pointer;
+  z-index: 2;
+}
+
+.password-input-wrapper .show-password-btn:hover {
+  color: #b57cff;
+}
+
+
+.demo-accounts {
+  margin-top: 20px;
+  padding: 15px;
+  background: #f5f7f2;
+  border: 1px solid #dce5d5;
+  border-radius: 10px;
+  font-size: 13px;
+  color: #444;
+}
+
+.demo-accounts h4 {
+  margin-bottom: 12px;
+  color: #315c3b;
+}
+
+.demo-account-item {
+  margin-bottom: 12px;
+}
+
+.demo-account-item:last-child {
+  margin-bottom: 0;
+}
+
+.demo-account-item p {
+  margin: 5px 0;
+}
+
+.password-input-wrapper {
+  margin-bottom: 18px;
+}
+
+.login-submit {
+  margin-top: 8px;
+}
+
+
+/* =================================
+   TRACTOSHARE UI ANIMATIONS
+================================= */
+
+/* Smooth page entrance */
+.login-page {
+  animation: fadeIn 0.7s ease-in-out;
+}
+
+/* Login content animation */
+.login-form-container {
+  animation: slideUp 0.7s ease-out;
+}
+
+/* Left-side content animation */
+.login-image-content {
+  animation: slideInLeft 0.8s ease-out;
+}
+
+/* Fade in */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Slide upward */
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Slide from left */
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-25px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Smooth button transitions */
+button {
+  transition:
+    transform 0.25s ease,
+    background-color 0.25s ease,
+    color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+/* Button hover */
+.login-submit:hover:not(:disabled) {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 18px rgba(108, 62, 193, 0.2);
+}
+
+/* Button click */
+button:active {
+  transform: scale(0.97);
+}
+
+/* Input focus animation */
+input {
+  transition:
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+input:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(108, 62, 193, 0.12);
+}
+
+/* Demo account hover */
+.demo-accounts {
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.demo-accounts:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+}
+
+/* Login and signup switch */
+.login-switch button:hover {
+  transform: translateY(-2px);
+}
+
+/* Back button */
+.back-btn:hover {
+  transform: translateX(-4px);
+}
+
+/* Respect reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+
+/* ==========================================
+   TRACTOSHARE - FULL WEBSITE ANIMATIONS
+========================================== */
+
+/* Animation settings */
+:root {
+  --animation-speed: 0.65s;
+  --animation-easing: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Main animation keyframes */
+@keyframes tsFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes tsSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes tsSlideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes tsSlideLeft {
+  from {
+    opacity: 0;
+    transform: translateX(25px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes tsSlideRight {
+  from {
+    opacity: 0;
+    transform: translateX(-25px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes tsScaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* ==========================================
+   PUBLIC WEBSITE
+========================================== */
+
+.app {
+  animation: tsFadeIn 0.7s ease both;
+}
+
+.navbar {
+  animation: tsSlideDown 0.7s var(--animation-easing) both;
+}
+
+.hero-content {
+  animation: tsSlideRight 0.9s var(--animation-easing) both;
+}
+
+.hero-label {
+  animation: tsFadeIn 0.8s ease both;
+}
+
+.hero h1 {
+  animation: tsSlideUp 0.8s 0.1s var(--animation-easing) both;
+}
+
+.hero-content > p {
+  animation: tsSlideUp 0.8s 0.2s var(--animation-easing) both;
+}
+
+.hero-buttons {
+  animation: tsSlideUp 0.8s 0.3s var(--animation-easing) both;
+}
+
+.hero-note {
+  animation: tsFadeIn 1s 0.4s ease both;
+}
+
+.intro-item {
+  animation: tsSlideUp 0.7s var(--animation-easing) both;
+}
+
+.intro-item:nth-child(2) {
+  animation-delay: 0.12s;
+}
+
+.intro-item:nth-child(3) {
+  animation-delay: 0.24s;
+}
+
+.section-heading,
+.connection-heading {
+  animation: tsSlideUp 0.7s var(--animation-easing) both;
+}
+
+.equipment-card {
+  animation: tsScaleIn 0.65s var(--animation-easing) both;
+}
+
+.equipment-card:nth-child(2) {
+  animation-delay: 0.1s;
+}
+
+.equipment-card:nth-child(3) {
+  animation-delay: 0.2s;
+}
+
+.equipment-card:nth-child(4) {
+  animation-delay: 0.3s;
+}
+
+.about-image {
+  animation: tsSlideRight 0.8s var(--animation-easing) both;
+}
+
+.about-content {
+  animation: tsSlideLeft 0.8s var(--animation-easing) both;
+}
+
+.connection-card {
+  animation: tsSlideUp 0.7s var(--animation-easing) both;
+}
+
+.connection-card:nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+/* ==========================================
+   LOGIN AND SIGN UP
+========================================== */
+
+.login-page {
+  animation: tsFadeIn 0.6s ease both;
+}
+
+.login-image-content {
+  animation: tsSlideRight 0.8s var(--animation-easing) both;
+}
+
+.login-form-container {
+  animation: tsSlideUp 0.8s var(--animation-easing) both;
+}
+
+.login-logo {
+  animation: tsScaleIn 0.7s 0.1s var(--animation-easing) both;
+}
+
+.demo-accounts {
+  animation: tsSlideUp 0.7s 0.2s var(--animation-easing) both;
+}
+
+/* ==========================================
+   MANAGER AND MEMBER DASHBOARDS
+========================================== */
+
+.dashboard-layout {
+  animation: tsFadeIn 0.6s ease both;
+}
+
+/* Sidebar entrance */
+.dashboard-sidebar {
+  animation: tsSlideRight 0.7s var(--animation-easing) both;
+}
+
+/* Sidebar logo and user information */
+.dashboard-logo {
+  animation: tsSlideUp 0.6s 0.1s var(--animation-easing) both;
+}
+
+.sidebar-user {
+  animation: tsSlideUp 0.6s 0.2s var(--animation-easing) both;
+}
+
+/* Sidebar menu */
+.dashboard-menu button {
+  animation: tsSlideRight 0.5s var(--animation-easing) both;
+}
+
+.dashboard-menu button:nth-child(1) {
+  animation-delay: 0.1s;
+}
+
+.dashboard-menu button:nth-child(2) {
+  animation-delay: 0.16s;
+}
+
+.dashboard-menu button:nth-child(3) {
+  animation-delay: 0.22s;
+}
+
+.dashboard-menu button:nth-child(4) {
+  animation-delay: 0.28s;
+}
+
+.dashboard-menu button:nth-child(5) {
+  animation-delay: 0.34s;
+}
+
+/* Main dashboard content */
+.dashboard-main {
+  animation: tsSlideUp 0.7s var(--animation-easing) both;
+}
+
+.dashboard-header {
+  animation: tsSlideDown 0.6s var(--animation-easing) both;
+}
+
+.dashboard-welcome {
+  animation: tsScaleIn 0.7s 0.1s var(--animation-easing) both;
+}
+
+/* Dashboard statistics */
+.stat-card {
+  animation: tsSlideUp 0.65s var(--animation-easing) both;
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.stat-card:nth-child(2) {
+  animation-delay: 0.12s;
+}
+
+.stat-card:nth-child(3) {
+  animation-delay: 0.24s;
+}
+
+.stat-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(30, 70, 35, 0.09);
+}
+
+/* Dashboard panels */
+.dashboard-panel {
+  animation: tsSlideUp 0.7s var(--animation-easing) both;
+}
+
+/* Quick action cards */
+.quick-actions button {
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease,
+    background 0.3s ease;
+}
+
+.quick-actions button:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(30, 70, 35, 0.08);
+}
+
+/* Equipment list */
+.dashboard-equipment-item {
+  animation: tsSlideUp 0.5s var(--animation-easing) both;
+  transition:
+    transform 0.25s ease,
+    background 0.25s ease;
+}
+
+.dashboard-equipment-item:hover {
+  transform: translateX(5px);
+  background: #f0f7ef;
+}
+
+/* ==========================================
+   EQUIPMENT, BOOKINGS, PAYMENTS, REPORTS
+========================================== */
+
+/* Animate content when changing dashboard pages */
+.dashboard-main > section,
+.dashboard-main > .dashboard-panel {
+  animation: tsSlideUp 0.55s var(--animation-easing) both;
+}
+
+/* General cards */
+.equipment-card,
+.stat-card,
+.connection-card {
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+/* Tables and list rows */
+.dashboard-main table tbody tr {
+  transition: background 0.25s ease;
+}
+
+.dashboard-main table tbody tr:hover {
+  background: #f2f8f1;
+}
+
+/* Inputs */
+input,
+select,
+textarea {
+  transition:
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+/* ==========================================
+   BUTTONS AND NAVIGATION
+========================================== */
+
+button,
+.primary-btn,
+.secondary-btn,
+.about-btn,
+.login-btn {
+  transition:
+    transform 0.25s ease,
+    background-color 0.25s ease,
+    color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+button:active,
+.primary-btn:active,
+.secondary-btn:active,
+.about-btn:active {
+  transform: scale(0.97);
+}
+
+.nav-links a {
+  transition:
+    color 0.25s ease,
+    transform 0.25s ease;
+}
+
+.nav-links a:hover {
+  transform: translateY(-2px);
+}
+
+.dashboard-menu button:hover {
+  transform: translateX(4px);
+}
+
+.dashboard-refresh:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 12px rgba(30, 70, 35, 0.08);
+}
+
+/* ==========================================
+   REDUCED MOTION ACCESSIBILITY
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

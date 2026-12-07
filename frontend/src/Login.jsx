@@ -10,12 +10,14 @@ export default function Login({ onBack, onLogin }) {
   const [password, setPassword] = useState('')
   const [confirmPassword, setConfirmPassword] = useState('')
 
+  const [showPassword, setShowPassword] = useState(false)
+  const [showConfirmPassword, setShowConfirmPassword] = useState(false)
+
   const [error, setError] = useState('')
   const [loading, setLoading] = useState(false)
 
   async function handleSubmit(e) {
     e.preventDefault()
-
     setError('')
 
     if (isSignup && password !== confirmPassword) {
@@ -59,6 +61,8 @@ export default function Login({ onBack, onLogin }) {
     setError('')
     setPassword('')
     setConfirmPassword('')
+    setShowPassword(false)
+    setShowConfirmPassword(false)
   }
 
   return (
@@ -77,11 +81,7 @@ export default function Login({ onBack, onLogin }) {
       </div>
 
       <div className="login-form-side">
-        <button
-          className="back-btn"
-          onClick={onBack}
-          type="button"
-        >
+        <button className="back-btn" onClick={onBack} type="button">
           ← Back to Home
         </button>
 
@@ -92,9 +92,7 @@ export default function Login({ onBack, onLogin }) {
             WELCOME TO TRACTOSHARE
           </span>
 
-          <h2>
-            {isSignup ? 'Create an Account' : 'Welcome Back!'}
-          </h2>
+          <h2>{isSignup ? 'Create an Account' : 'Welcome Back!'}</h2>
 
           <p className="login-description">
             {isSignup
@@ -103,7 +101,6 @@ export default function Login({ onBack, onLogin }) {
           </p>
 
           <form onSubmit={handleSubmit}>
-
             {isSignup && (
               <>
                 <label>Full Name</label>
@@ -128,30 +125,54 @@ export default function Login({ onBack, onLogin }) {
             />
 
             <label>Password</label>
-            <input
-              type="password"
-              placeholder={
-                isSignup
-                  ? 'Create a password (at least 8 characters)'
-                  : 'Enter your password'
-              }
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              minLength={isSignup ? 8 : undefined}
-              required
-            />
+
+            <div className="password-input-wrapper">
+              <input
+                type={showPassword ? 'text' : 'password'}
+                placeholder={
+                  isSignup
+                    ? 'Create a password (at least 8 characters)'
+                    : 'Enter your password'
+                }
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                minLength={isSignup ? 8 : undefined}
+                required
+              />
+
+              <button
+                type="button"
+                className="show-password-btn"
+                onClick={() => setShowPassword(!showPassword)}
+              >
+                {showPassword ? 'Hide' : 'Show'}
+              </button>
+            </div>
 
             {isSignup && (
               <>
                 <label>Confirm Password</label>
-                <input
-                  type="password"
-                  placeholder="Enter your password again"
-                  value={confirmPassword}
-                  onChange={(e) => setConfirmPassword(e.target.value)}
-                  minLength={8}
-                  required
-                />
+
+                <div className="password-input-wrapper">
+                  <input
+                    type={showConfirmPassword ? 'text' : 'password'}
+                    placeholder="Enter your password again"
+                    value={confirmPassword}
+                    onChange={(e) => setConfirmPassword(e.target.value)}
+                    minLength={8}
+                    required
+                  />
+
+                  <button
+                    type="button"
+                    className="show-password-btn"
+                    onClick={() =>
+                      setShowConfirmPassword(!showConfirmPassword)
+                    }
+                  >
+                    {showConfirmPassword ? 'Hide' : 'Show'}
+                  </button>
+                </div>
               </>
             )}
 
